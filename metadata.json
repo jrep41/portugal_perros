@@ -1,0 +1,6 @@
+{
+  "name": "Guía de Viaje con Perros - Norte de Portugal",
+  "description": "Portal interactivo con previsiones climáticas, itinerario de 9 días y catálogo ampliado de playas dog-friendly a menos de 45 minutos de Perre.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
