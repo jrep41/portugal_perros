@@ -3,6 +3,20 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+declare global {
+  namespace JSX {
+    interface IntrinsicElements {
+      [elemName: string]: any;
+    }
+  }
+}
+
+declare module 'react/jsx-runtime' {
+  export function jsx(type: any, props: any, key?: any): any;
+  export function jsxs(type: any, props: any, key?: any): any;
+  export function jsxDEV(type: any, props: any, key?: any): any;
+}
+
 import { useState } from 'react';
 import { BEACH_LIST, ITINERARY_DAYS, WEATHER_DATA } from './data';
 import WeatherWidget from './components/WeatherWidget';
