@@ -1,6 +1,6 @@
 {
-  "name": "Guía de Viaje con Perros - Norte de Portugal",
-  "description": "Portal interactivo con previsiones climáticas, itinerario de 9 días y catálogo ampliado de playas dog-friendly a menos de 45 minutos de Perre.",
+  "name": "Atlas IA 2026 — Anthropic, OpenAI, DeepMind y DeepSeek",
+  "description": "Portal editorial interactivo con mapa de ecosistema, estimador de costes API, guías paso a paso y catálogo completo de modelos, agentes y herramientas públicas.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }

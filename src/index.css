@@ -9,11 +9,53 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    background-color: #FAF9F6; /* Luxury editorial warm white */
-    color: #1A1A1A; /* Pure ink color */
+    background-color: #FAF9F6; /* Luxury editorial warm paper */
+    color: #1A1A1A; /* Deep editorial ink */
     font-family: var(--font-sans);
   }
+
+  :where(a:any-link, button, input, select, summary, [tabindex="0"]):focus-visible {
+    outline: 2px solid #1A1A1A;
+    outline-offset: 2px;
+  }
+}
+
+/* Native modal dialog styling & scroll containment (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-width: min(760px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 3rem);
+  padding: 0;
+  border: 1px solid rgba(26, 26, 26, 0.25);
+  background: #FAF9F6;
+  color: #1A1A1A;
+  box-shadow: 0 24px 60px rgba(26, 26, 26, 0.22);
+}
+
+dialog::backdrop {
+  background: rgba(26, 26, 26, 0.55);
+  backdrop-filter: blur(2px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Visually hidden utility (accessible skip links & screen reader announcements) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
 }
 
 /* Custom smooth scroll bar */
@@ -42,14 +84,17 @@
 }
 
 .animate-spin-slow {
-  animation: spinSlow 15s linear infinite;
+  animation: spinSlow 18s linear infinite;
 }
 
-@keyframes pulseSlow {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.85; }
-}
-
-.animate-pulse-slow {
-  animation: pulseSlow 4s ease-in-out infinite;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-spin-slow,
+  .animate-ping,
+  .animate-pulse,
+  .animate-bounce {
+    animation: none !important;
+  }
 }
