@@ -63,15 +63,18 @@ export default function InteractiveEcosystemMap({
   };
 
   return (
-    <div className="bg-[#E2E0D8]/20 rounded-none border border-[#1A1A1A]/10 p-6 flex flex-col h-full min-h-[600px]">
+    <div className="bg-[var(--bg-surface)] rounded-none border border-[var(--border-subtle)] p-6 flex flex-col h-full min-h-[600px] shadow-xs">
       {/* Header & Lab Filter Legend */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
         <div>
-          <h2 className="font-serif italic text-2xl md:text-3xl text-[#1A1A1A] flex items-center gap-2">
-            <Compass className="w-5 h-5 text-[#1A1A1A] animate-spin-slow" aria-hidden="true" />
+          <h2 className="font-serif italic text-2xl md:text-3xl text-[var(--fg-primary)] flex items-center gap-2">
+            <Compass
+              className="w-5 h-5 text-[var(--accent-primary)] animate-spin-slow"
+              aria-hidden="true"
+            />
             Mapa Interactivo del Ecosistema IA
           </h2>
-          <p className="text-[10px] uppercase tracking-[0.15em] text-[#7B7B7B] font-sans mt-0.5">
+          <p className="text-[10px] uppercase tracking-[0.15em] text-[var(--fg-secondary)] font-sans mt-0.5">
             Cuatro polos de frontera: modelos, agentes y herramientas abiertas • Haz clic en cualquier nodo
           </p>
         </div>
@@ -85,10 +88,10 @@ export default function InteractiveEcosystemMap({
             type="button"
             aria-pressed={labFilter === 'all'}
             onClick={() => setLabFilter('all')}
-            className={`px-2.5 py-1 border cursor-pointer transition-colors ${
+            className={`px-2.5 py-1.5 border cursor-pointer transition-colors ${
               labFilter === 'all'
-                ? 'bg-[#1A1A1A] text-white border-[#1A1A1A]'
-                : 'bg-white text-[#7B7B7B] border-[#1A1A1A]/15 hover:text-[#1A1A1A]'
+                ? 'bg-[var(--accent-primary)] text-[var(--accent-primary-fg)] border-[var(--accent-primary)]'
+                : 'bg-[var(--bg-subtle)] text-[var(--fg-secondary)] border-[var(--border-subtle)] hover:text-[var(--fg-primary)]'
             }`}
           >
             Todos
@@ -102,14 +105,14 @@ export default function InteractiveEcosystemMap({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setLabFilter(active ? 'all' : labId)}
-                className={`px-2.5 py-1 border flex items-center gap-1.5 cursor-pointer transition-colors ${
+                className={`px-2.5 py-1.5 border flex items-center gap-1.5 cursor-pointer transition-colors ${
                   active
-                    ? 'bg-[#1A1A1A] text-white border-[#1A1A1A]'
-                    : 'bg-white text-[#1A1A1A] border-[#1A1A1A]/15 hover:bg-[#FAF9F6]'
+                    ? 'bg-[var(--accent-primary)] text-[var(--accent-primary-fg)] border-[var(--accent-primary)]'
+                    : 'bg-[var(--bg-subtle)] text-[var(--fg-primary)] border-[var(--border-subtle)] hover:bg-[var(--bg-hover)]'
                 }`}
               >
                 <span
-                  className="w-2 h-2 inline-block"
+                  className="w-2.5 h-2.5 inline-block ring-1 ring-white/30"
                   style={{ backgroundColor: lab.color }}
                   aria-hidden="true"
                 />
@@ -123,23 +126,24 @@ export default function InteractiveEcosystemMap({
       {/* Main 12-Col Grid: SVG Map (7) + Detail Panel (5) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 flex-1 items-stretch">
         {/* Interactive SVG Constellation Map */}
-        <div className="lg:col-span-7 bg-[#FAF9F6] rounded-none border border-[#1A1A1A]/10 relative overflow-hidden flex items-center justify-center p-4 min-h-[420px] select-none">
-          {/* Quadrant Grid Background Label */}
-          <div className="absolute top-3 left-3 bg-white/90 border border-[#1A1A1A]/10 px-2.5 py-1 text-[9px] font-mono text-[#7B7B7B] uppercase tracking-wider pointer-events-none z-20">
+        <div className="lg:col-span-7 bg-[var(--bg-subtle)] rounded-none border border-[var(--border-subtle)] relative overflow-hidden flex items-center justify-center p-4 min-h-[420px] select-none">
+          {/* Top-left Status Badge */}
+          <div className="absolute top-3 left-3 bg-[var(--bg-surface)]/95 border border-[var(--border-subtle)] px-2.5 py-1 text-[9px] font-mono text-[var(--fg-secondary)] uppercase tracking-wider pointer-events-none z-20">
             Cartografía Técnica 2026 • {visibleEntities.length} nodos activos
           </div>
 
-          <div className="absolute bottom-3 right-3 bg-white/90 border border-[#1A1A1A]/10 px-2.5 py-1 text-[9px] font-mono text-[#7B7B7B] tracking-tight pointer-events-none z-20 flex items-center gap-3">
+          {/* Bottom-right Shape Legend */}
+          <div className="absolute bottom-3 right-3 bg-[var(--bg-surface)]/95 border border-[var(--border-subtle)] px-2.5 py-1 text-[9px] font-mono text-[var(--fg-secondary)] tracking-tight pointer-events-none z-20 flex items-center gap-3">
             <span className="flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-[#1A1A1A] inline-block" aria-hidden="true" />
+              <span className="w-2 h-2 rounded-full bg-[var(--accent-primary)] inline-block" aria-hidden="true" />
               Modelo
             </span>
             <span className="flex items-center gap-1">
-              <span className="w-2 h-2 bg-[#1A1A1A] inline-block" aria-hidden="true" />
+              <span className="w-2 h-2 bg-[var(--accent-primary)] inline-block" aria-hidden="true" />
               Agente
             </span>
             <span className="flex items-center gap-1">
-              <span className="w-2 h-2 rotate-45 bg-[#1A1A1A] inline-block" aria-hidden="true" />
+              <span className="w-2 h-2 rotate-45 bg-[var(--accent-primary)] inline-block" aria-hidden="true" />
               Herramienta
             </span>
           </div>
@@ -155,8 +159,8 @@ export default function InteractiveEcosystemMap({
                 <path
                   d="M 20 0 L 0 0 0 20"
                   fill="none"
-                  stroke="#1A1A1A"
-                  strokeOpacity="0.05"
+                  stroke="var(--svg-grid-stroke)"
+                  strokeOpacity="0.07"
                   strokeWidth="0.5"
                 />
               </pattern>
@@ -171,8 +175,8 @@ export default function InteractiveEcosystemMap({
               y1="6"
               x2="130"
               y2="214"
-              stroke="#1A1A1A"
-              strokeOpacity="0.16"
+              stroke="var(--svg-grid-stroke)"
+              strokeOpacity="0.18"
               strokeWidth="0.8"
               strokeDasharray="3,3"
             />
@@ -181,8 +185,8 @@ export default function InteractiveEcosystemMap({
               y1="110"
               x2="254"
               y2="110"
-              stroke="#1A1A1A"
-              strokeOpacity="0.16"
+              stroke="var(--svg-grid-stroke)"
+              strokeOpacity="0.18"
               strokeWidth="0.8"
               strokeDasharray="3,3"
             />
@@ -192,17 +196,17 @@ export default function InteractiveEcosystemMap({
               cx="130"
               cy="110"
               r="24"
-              fill="#FAF9F6"
-              stroke="#1A1A1A"
-              strokeOpacity="0.18"
-              strokeWidth="0.8"
+              fill="var(--bg-surface)"
+              stroke="var(--accent-primary)"
+              strokeOpacity="0.45"
+              strokeWidth="1"
               strokeDasharray="2,2"
             />
             <text
               x="130"
               y="108"
               textAnchor="middle"
-              fill="#1A1A1A"
+              fill="var(--accent-primary)"
               fontSize="5.2"
               fontWeight="bold"
               className="font-mono uppercase"
@@ -213,14 +217,14 @@ export default function InteractiveEcosystemMap({
               x="130"
               y="115"
               textAnchor="middle"
-              fill="#7B7B7B"
+              fill="var(--fg-secondary)"
               fontSize="4.2"
               className="font-sans"
             >
               Estándares Abiertos
             </text>
 
-            {/* Quadrant Watermark Labels & Lab Hubs */}
+            {/* Lab Hubs */}
             {(Object.keys(LABS) as LabId[]).map((labId) => {
               const lab = LABS[labId];
               const hx = lab.hubCoords.x * 2.6;
@@ -229,19 +233,17 @@ export default function InteractiveEcosystemMap({
 
               return (
                 <g key={labId} opacity={dimmed ? 0.25 : 1} className="transition-opacity">
-                  {/* Subtle connection to center */}
                   <line
                     x1={hx}
                     y1={hy}
                     x2="130"
                     y2="110"
                     stroke={lab.color}
-                    strokeOpacity="0.15"
-                    strokeWidth="0.7"
+                    strokeOpacity="0.24"
+                    strokeWidth="0.8"
                   />
-                  {/* Hub Beacon */}
-                  <circle cx={hx} cy={hy} r="10" fill={lab.color} fillOpacity="0.08" />
-                  <circle cx={hx} cy={hy} r="3.2" fill={lab.color} />
+                  <circle cx={hx} cy={hy} r="10.5" fill={lab.color} fillOpacity="0.14" />
+                  <circle cx={hx} cy={hy} r="3.4" fill={lab.color} />
                   <text
                     x={hx}
                     y={hy - 12}
@@ -272,8 +274,8 @@ export default function InteractiveEcosystemMap({
                   x2={px}
                   y2={py}
                   stroke={lab.color}
-                  strokeOpacity="0.22"
-                  strokeWidth="0.6"
+                  strokeOpacity="0.28"
+                  strokeWidth="0.7"
                 />
               );
             })}
@@ -290,8 +292,8 @@ export default function InteractiveEcosystemMap({
                   x2={selectedEntity.coordinates.x * 2.6}
                   y2={selectedEntity.coordinates.y * 2.2}
                   stroke={LABS[selectedEntity.lab].color}
-                  strokeWidth="1.2"
-                  strokeOpacity="0.85"
+                  strokeWidth="1.4"
+                  strokeOpacity="0.95"
                 />
                 <motion.line
                   initial={{ strokeDasharray: '2,4', strokeDashoffset: 40 }}
@@ -301,9 +303,9 @@ export default function InteractiveEcosystemMap({
                   y1={selectedEntity.coordinates.y * 2.2}
                   x2="130"
                   y2="110"
-                  stroke="#1A1A1A"
-                  strokeWidth="0.7"
-                  strokeOpacity="0.35"
+                  stroke="var(--accent-primary)"
+                  strokeWidth="0.9"
+                  strokeOpacity="0.55"
                 />
               </>
             )}
@@ -349,7 +351,6 @@ export default function InteractiveEcosystemMap({
                     }
                   }}
                 >
-                  {/* Generous invisible hit target */}
                   <circle cx={px} cy={py} r="10" fill="transparent" />
 
                   {isSelected && (
@@ -359,45 +360,44 @@ export default function InteractiveEcosystemMap({
                       r="9.5"
                       fill="none"
                       stroke={labColor}
-                      strokeWidth="1"
+                      strokeWidth="1.2"
                       className="animate-ping"
                     />
                   )}
 
-                  {/* Shape distinguishes Model (circle) / Agent (square) / Tool (diamond) */}
                   {entity.category === 'model' && (
                     <circle
                       cx={px}
                       cy={py}
-                      r={isSelected ? 5.6 : 4}
+                      r={isSelected ? 5.6 : 4.1}
                       fill={labColor}
-                      stroke="#FAF9F6"
-                      strokeWidth="1.2"
+                      stroke="var(--bg-surface)"
+                      strokeWidth="1.3"
                       className="transition-all"
                     />
                   )}
                   {entity.category === 'agent' && (
                     <rect
-                      x={px - (isSelected ? 5 : 3.6)}
-                      y={py - (isSelected ? 5 : 3.6)}
-                      width={isSelected ? 10 : 7.2}
-                      height={isSelected ? 10 : 7.2}
+                      x={px - (isSelected ? 5 : 3.7)}
+                      y={py - (isSelected ? 5 : 3.7)}
+                      width={isSelected ? 10 : 7.4}
+                      height={isSelected ? 10 : 7.4}
                       fill={labColor}
-                      stroke="#FAF9F6"
-                      strokeWidth="1.2"
+                      stroke="var(--bg-surface)"
+                      strokeWidth="1.3"
                       className="transition-all"
                     />
                   )}
                   {entity.category === 'tool' && (
                     <rect
-                      x={px - (isSelected ? 4.6 : 3.4)}
-                      y={py - (isSelected ? 4.6 : 3.4)}
-                      width={isSelected ? 9.2 : 6.8}
-                      height={isSelected ? 9.2 : 6.8}
+                      x={px - (isSelected ? 4.6 : 3.5)}
+                      y={py - (isSelected ? 4.6 : 3.5)}
+                      width={isSelected ? 9.2 : 7}
+                      height={isSelected ? 9.2 : 7}
                       transform={`rotate(45 ${px} ${py})`}
                       fill={labColor}
-                      stroke="#FAF9F6"
-                      strokeWidth="1.2"
+                      stroke="var(--bg-surface)"
+                      strokeWidth="1.3"
                       className="transition-all"
                     />
                   )}
@@ -406,10 +406,13 @@ export default function InteractiveEcosystemMap({
                     x={px}
                     y={py > 175 ? py + 12 : py < 30 ? py + 11 : py - 8}
                     textAnchor="middle"
-                    fill="#1A1A1A"
+                    fill="var(--fg-primary)"
                     fontSize={isSelected ? '5.4' : '4.5'}
                     fontWeight={isSelected ? 'bold' : '600'}
-                    className="font-sans pointer-events-none drop-shadow-[0_1px_1px_rgba(250,249,246,0.95)]"
+                    style={{
+                      filter: 'drop-shadow(0 1px 1px var(--svg-text-shadow))',
+                    }}
+                    className="font-sans pointer-events-none"
                   >
                     {shortLabel.length > 22 ? `${shortLabel.slice(0, 21)}…` : shortLabel}
                   </text>
@@ -428,30 +431,26 @@ export default function InteractiveEcosystemMap({
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
-                className="bg-white rounded-none border border-[#1A1A1A]/10 p-5 h-full flex flex-col justify-between"
+                className="bg-[var(--bg-subtle)]/50 rounded-none border border-[var(--border-subtle)] p-5 h-full flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-start justify-between border-b border-[#1A1A1A]/10 pb-3 gap-2">
+                  <div className="flex items-start justify-between border-b border-[var(--border-subtle)] pb-3 gap-2">
                     <span
-                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-none text-[8px] font-mono font-bold uppercase tracking-[0.1em] border"
-                      style={{
-                        borderColor: `${LABS[selectedEntity.lab].color}50`,
-                        color: LABS[selectedEntity.lab].color,
-                        backgroundColor: `${LABS[selectedEntity.lab].color}10`,
-                      }}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-none text-[8px] font-mono font-bold uppercase tracking-[0.1em] text-white"
+                      style={{ backgroundColor: LABS[selectedEntity.lab].color }}
                     >
                       <Cpu className="w-3 h-3" aria-hidden="true" />
                       {LABS[selectedEntity.lab].name} • {getCategoryLabel(selectedEntity.category)}
                     </span>
-                    <span className="text-[#7B7B7B] text-[9px] font-mono tracking-wider font-bold uppercase shrink-0">
+                    <span className="text-[var(--fg-secondary)] text-[9px] font-mono tracking-wider font-bold uppercase shrink-0">
                       {selectedEntity.contextWindow}
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-2xl md:text-3xl text-[#1A1A1A] mt-3 leading-tight">
+                  <h3 className="font-serif text-2xl md:text-3xl text-[var(--fg-primary)] mt-3 leading-tight">
                     {selectedEntity.name}
                   </h3>
-                  <p className="text-[10px] uppercase tracking-wider text-[#7B7B7B] font-mono mt-1">
+                  <p className="text-[10px] uppercase tracking-wider text-[var(--fg-secondary)] font-mono mt-1">
                     {selectedEntity.licenseOrTier}
                     {selectedEntity.inputCostPer1M !== null &&
                       selectedEntity.inputCostPer1M > 0 &&
@@ -459,25 +458,25 @@ export default function InteractiveEcosystemMap({
                     {selectedEntity.inputCostPer1M === 0 && ' • $0 (Ejecución Local / Gratuito)'}
                   </p>
 
-                  <p className="text-xs text-[#1A1A1A]/85 font-sans leading-relaxed mt-4">
+                  <p className="text-xs text-[var(--fg-secondary)] font-sans leading-relaxed mt-4">
                     {selectedEntity.summary}
                   </p>
 
                   {/* Copyable Quick-Start Snippet */}
-                  <div className="bg-[#FAF9F6] border border-[#1A1A1A]/15 rounded-none p-3 mt-4">
+                  <div className="bg-[var(--bg-code)] border border-[var(--border-strong)]/40 rounded-none p-3.5 mt-4">
                     <div className="flex items-center justify-between gap-2 mb-1.5">
-                      <span className="text-[8px] uppercase tracking-[0.15em] font-extrabold text-[#1A1A1A] flex items-center gap-1">
-                        <Terminal className="w-3 h-3" aria-hidden="true" />
+                      <span className="text-[8px] uppercase tracking-[0.15em] font-extrabold text-slate-300 flex items-center gap-1">
+                        <Terminal className="w-3 h-3 text-teal-300" aria-hidden="true" />
                         Comando de Arranque
                       </span>
                       <button
                         type="button"
                         onClick={() => handleCopyQuickStart(selectedEntity)}
-                        className="text-[9px] font-mono uppercase tracking-wider text-[#1A1A1A] hover:underline flex items-center gap-1 cursor-pointer"
+                        className="text-[9px] font-mono uppercase tracking-wider text-white hover:text-teal-300 flex items-center gap-1 cursor-pointer"
                       >
                         {copiedId === selectedEntity.id ? (
                           <>
-                            <Check className="w-3 h-3" aria-hidden="true" />
+                            <Check className="w-3 h-3 text-teal-300" aria-hidden="true" />
                             Copiado
                           </>
                         ) : (
@@ -492,7 +491,7 @@ export default function InteractiveEcosystemMap({
                       role="region"
                       aria-label={`Comando de inicio rápido de ${selectedEntity.name}`}
                       tabIndex={0}
-                      className="text-[11px] font-mono text-[#1A1A1A]/90 overflow-x-auto pb-0.5"
+                      className="text-[11px] font-mono text-[var(--fg-code)] overflow-x-auto pb-0.5"
                     >
                       <code>{selectedEntity.quickStartCommand}</code>
                     </pre>
@@ -500,14 +499,14 @@ export default function InteractiveEcosystemMap({
 
                   {/* Highlights */}
                   <div className="mt-4">
-                    <p className="text-[8px] font-extrabold text-[#7B7B7B] uppercase tracking-[0.2em] font-sans">
+                    <p className="text-[8px] font-extrabold text-[var(--fg-secondary)] uppercase tracking-[0.2em] font-sans">
                       Capacidades clave
                     </p>
                     <div className="flex flex-wrap gap-1.5 mt-2">
                       {selectedEntity.highlights.map((h, idx) => (
                         <span
                           key={idx}
-                          className="text-[9px] font-mono uppercase tracking-wider bg-[#FAF9F6] text-[#1A1A1A]/80 px-2 py-0.5 rounded-none border border-[#1A1A1A]/10 font-bold"
+                          className="text-[9px] font-mono uppercase tracking-wider bg-[var(--bg-surface)] text-[var(--fg-primary)] px-2 py-0.5 rounded-none border border-[var(--border-subtle)] font-bold"
                         >
                           {h}
                         </span>
@@ -517,12 +516,12 @@ export default function InteractiveEcosystemMap({
                 </div>
 
                 {/* Actions Footer */}
-                <div className="mt-6 pt-4 border-t border-[#1A1A1A]/10 space-y-3">
+                <div className="mt-6 pt-4 border-t border-[var(--border-subtle)] space-y-3">
                   <div className="flex gap-2">
                     <button
                       type="button"
                       onClick={() => onOpenInstructions(selectedEntity)}
-                      className="flex-1 bg-[#1A1A1A] text-white text-[10px] font-sans font-bold uppercase tracking-wider py-2.5 px-3 hover:bg-opacity-90 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="flex-1 bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-[var(--accent-primary-fg)] text-[10px] font-sans font-bold uppercase tracking-wider py-2.5 px-3 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
                       Ver Instrucciones Paso a Paso
@@ -532,7 +531,7 @@ export default function InteractiveEcosystemMap({
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Abrir documentación oficial de ${selectedEntity.name}`}
-                      className="bg-[#FAF9F6] border border-[#1A1A1A]/20 text-[#1A1A1A] px-3 py-2.5 hover:bg-slate-100 transition-colors flex items-center justify-center"
+                      className="bg-[var(--bg-surface)] border border-[var(--border-strong)] text-[var(--fg-primary)] px-3 py-2.5 hover:bg-[var(--bg-hover)] transition-colors flex items-center justify-center"
                     >
                       <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
@@ -540,11 +539,11 @@ export default function InteractiveEcosystemMap({
 
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-[8px] text-[#7B7B7B] font-sans uppercase tracking-[0.15em]">
+                      <p className="text-[8px] text-[var(--fg-secondary)] font-sans uppercase tracking-[0.15em]">
                         Nivel de Autonomía / Impacto
                       </p>
                       <div
-                        className="flex text-[#1A1A1A] gap-0.5 mt-0.5"
+                        className="flex text-[var(--accent-primary)] gap-0.5 mt-0.5"
                         aria-label={`${selectedEntity.autonomyRating} de 5 estrellas`}
                       >
                         {Array.from({ length: 5 }).map((_, i) => (
@@ -557,7 +556,7 @@ export default function InteractiveEcosystemMap({
                     <button
                       type="button"
                       onClick={() => onSelectEntity(null)}
-                      className="text-[9px] uppercase tracking-widest font-bold text-[#7B7B7B] hover:text-[#1A1A1A] flex items-center gap-1 transition-all cursor-pointer"
+                      className="text-[9px] uppercase tracking-widest font-bold text-[var(--fg-secondary)] hover:text-[var(--accent-primary)] flex items-center gap-1 transition-all cursor-pointer"
                     >
                       Cerrar Detalle
                       <ArrowRight className="w-3 h-3" aria-hidden="true" />
@@ -566,14 +565,14 @@ export default function InteractiveEcosystemMap({
                 </div>
               </motion.div>
             ) : (
-              <div className="bg-[#FAF9F6]/60 rounded-none border border-dashed border-[#1A1A1A]/20 p-8 h-full flex flex-col items-center justify-center text-center">
-                <div className="w-12 h-12 bg-[#FAF9F6] border border-[#1A1A1A]/10 flex items-center justify-center text-[#7B7B7B] mb-4">
+              <div className="bg-[var(--bg-subtle)]/50 rounded-none border border-dashed border-[var(--border-strong)] p-8 h-full flex flex-col items-center justify-center text-center">
+                <div className="w-12 h-12 bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--accent-primary)] mb-4">
                   <Compass className="w-5 h-5" aria-hidden="true" />
                 </div>
-                <h3 className="font-serif italic text-lg text-[#1A1A1A]">
+                <h3 className="font-serif italic text-lg text-[var(--fg-primary)]">
                   Inspector del Ecosistema
                 </h3>
-                <p className="text-[11px] text-[#7B7B7B] font-sans mt-1.5 max-w-[240px] leading-relaxed">
+                <p className="text-[11px] text-[var(--fg-secondary)] font-sans mt-1.5 max-w-[240px] leading-relaxed">
                   Selecciona cualquier nodo en los cuatro cuadrantes (Anthropic, OpenAI, DeepMind o DeepSeek) para ver tarifas, capacidades y comandos de uso inmediato.
                 </p>
               </div>

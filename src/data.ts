@@ -18,10 +18,10 @@ export const LABS: Record<LabId, LabMeta> = {
     name: 'Anthropic',
     shortName: 'Anthropic',
     tagline: 'Seguridad interpretable, ingeniería agéntica y el estándar abierto MCP.',
-    color: '#B45309', // Editorial terracotta / amber
-    accentBg: 'bg-amber-900/5',
-    accentText: 'text-amber-900',
-    accentBorder: 'border-amber-800/30',
+    color: '#D97706', // Warm amber-coral
+    accentBg: 'bg-amber-500/10',
+    accentText: 'text-amber-700',
+    accentBorder: 'border-amber-500/35',
     hubCoords: { x: 24, y: 24 },
     docsUrl: 'https://docs.anthropic.com',
   },
@@ -30,10 +30,10 @@ export const LABS: Record<LabId, LabMeta> = {
     name: 'OpenAI',
     shortName: 'OpenAI',
     tagline: 'Familia GPT-6, Responses API, Codex CLI abierto y pesos GPT-OSS.',
-    color: '#047857', // Deep editorial emerald
-    accentBg: 'bg-emerald-900/5',
-    accentText: 'text-emerald-900',
-    accentBorder: 'border-emerald-800/30',
+    color: '#059669', // Crisp emerald
+    accentBg: 'bg-emerald-500/10',
+    accentText: 'text-emerald-700',
+    accentBorder: 'border-emerald-500/35',
     hubCoords: { x: 76, y: 24 },
     docsUrl: 'https://platform.openai.com/docs',
   },
@@ -42,10 +42,10 @@ export const LABS: Record<LabId, LabMeta> = {
     name: 'Google DeepMind',
     shortName: 'DeepMind',
     tagline: 'Gemini 4 multimodal, plataforma Antigravity, Jules, Gemma 3 y ciencia abierta.',
-    color: '#1D4ED8', // Editorial cobalt
-    accentBg: 'bg-blue-900/5',
-    accentText: 'text-blue-900',
-    accentBorder: 'border-blue-800/30',
+    color: '#2563EB', // Royal cobalt
+    accentBg: 'bg-blue-500/10',
+    accentText: 'text-blue-700',
+    accentBorder: 'border-blue-500/35',
     hubCoords: { x: 24, y: 76 },
     docsUrl: 'https://deepmind.google',
   },
@@ -54,10 +54,10 @@ export const LABS: Record<LabId, LabMeta> = {
     name: 'DeepSeek',
     shortName: 'DeepSeek',
     tagline: 'Eficiencia MoE extrema, DeepSeek-V4/R1 bajo licencia MIT e infraestructura abierta.',
-    color: '#334155', // Editorial slate
-    accentBg: 'bg-slate-900/5',
-    accentText: 'text-slate-900',
-    accentBorder: 'border-slate-700/30',
+    color: '#7C3AED', // Electric violet
+    accentBg: 'bg-violet-500/10',
+    accentText: 'text-violet-700',
+    accentBorder: 'border-violet-500/35',
     hubCoords: { x: 76, y: 76 },
     docsUrl: 'https://api-docs.deepseek.com',
   },
